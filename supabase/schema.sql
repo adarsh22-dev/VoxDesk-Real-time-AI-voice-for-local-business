@@ -167,6 +167,32 @@ create trigger on_auth_user_created
   after insert on auth.users
   for each row execute function public.handle_new_user();
 
+-- Backfill accounts created before this schema or signup trigger was installed.
+insert into public.businesses (owner_id, name, industry)
+select
+  u.id,
+  coalesce(
+    nullif(u.raw_user_meta_data ->> 'business_name', ''),
+    split_part(coalesce(u.email, 'my-business'), '@', 1)
+  ),
+  'other'
+from auth.users u
+where not exists (
+  select 1
+  from public.businesses b
+  where b.owner_id = u.id
+)
+on conflict (owner_id) do nothing;
+
+insert into public.agents (business_id, name, role, is_active)
+select b.id, 'AI Receptionist', 'Front desk receptionist', true
+from public.businesses b
+where not exists (
+  select 1
+  from public.agents a
+  where a.business_id = b.id
+);
+
 -- ───────────────────────────────────────────────────────────
 -- Row Level Security
 -- ───────────────────────────────────────────────────────────

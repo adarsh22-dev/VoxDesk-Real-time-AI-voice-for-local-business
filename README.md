@@ -56,7 +56,7 @@ VoxDesk is a SaaS starter for AI voice receptionists. Businesses can configure a
    - Run [`supabase/schema.sql`](./supabase/schema.sql).
    - In Supabase Auth settings, configure the local site URL as `http://localhost:3000` and add your production URL when deploying.
 
-   The schema creates the application tables, row-level security policies, and a signup trigger that creates a business and default agent for new users.
+   The schema creates the application tables and row-level security policies, installs a signup trigger for new users, and backfills a business profile and default agent for existing accounts that are missing them. It is safe to rerun when applying this update.
 
 4. Start the development server:
 

@@ -114,9 +114,10 @@ export default function SettingsPage() {
     return (
       <Card>
         <p className="text-sm text-slate-300">
-          No business found for this account. The database trigger creates one
-          automatically on signup — make sure the Supabase schema has been
-          applied.
+          Your business profile hasn&apos;t been created yet. Run{" "}
+          <code>supabase/schema.sql</code> in your Supabase project&apos;s SQL
+          Editor. It also creates profiles for accounts that existed before the
+          signup trigger was installed. Then reload this page.
         </p>
       </Card>
     );

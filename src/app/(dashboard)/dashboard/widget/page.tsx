@@ -105,7 +105,10 @@ export default function WidgetPage() {
     return (
       <Card>
         <p className="text-sm text-slate-300">
-          Set up your business in Settings first to generate the embed code.
+          Your business profile isn&apos;t available yet. Run{" "}
+          <code>supabase/schema.sql</code> in your Supabase project&apos;s SQL
+          Editor to create it, including for accounts created before the signup
+          trigger was installed. Then reload the dashboard.
         </p>
         <Link href="/dashboard/settings" className="mt-3 inline-block">
           <Button variant="secondary">Go to settings</Button>
